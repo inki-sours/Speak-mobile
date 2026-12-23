@@ -1,0 +1,322 @@
+#nullable enable
+namespace GovorunMobileTerminal;
+
+partial class MainForm
+{
+    private System.ComponentModel.IContainer? components = null;
+
+    private Panel pnlHeader = null!;
+    private Label lblTitle = null!;
+    private Label lblSubtitle = null!;
+
+    private Label lblPhoneTitle = null!;
+    private TextBox tbPhone = null!;
+
+    private Label lblAmountTitle = null!;
+    private TextBox tbAmount = null!;
+    private Button btnAdd100 = null!;
+
+    private Label lblPresetsTitle = null!;
+    private ListBox lbPresets = null!;
+
+    private Button btnPay = null!;
+    private Button btnClear = null!;
+    private Button btnHelp = null!;
+    private Button btnTariffs = null!;
+
+    private Label lblHistoryTitle = null!;
+    private ListBox lbHistory = null!;
+    private Button btnDelete = null!;
+    private Label lblTotal = null!;
+
+    private PictureBox picHint = null!;
+    private Label lblHint = null!;
+    private Label lblStatus = null!;
+
+    private RichTextBox rtfDoc = null!;
+    private System.Windows.Forms.Timer tmrAnimation = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            components?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+
+        pnlHeader = new Panel();
+        lblTitle = new Label();
+        lblSubtitle = new Label();
+
+        lblPhoneTitle = new Label();
+        tbPhone = new TextBox();
+
+        lblAmountTitle = new Label();
+        tbAmount = new TextBox();
+        btnAdd100 = new Button();
+
+        lblPresetsTitle = new Label();
+        lbPresets = new ListBox();
+
+        btnPay = new Button();
+        btnClear = new Button();
+        btnHelp = new Button();
+        btnTariffs = new Button();
+
+        lblHistoryTitle = new Label();
+        lbHistory = new ListBox();
+        btnDelete = new Button();
+        lblTotal = new Label();
+
+        picHint = new PictureBox();
+        lblHint = new Label();
+        lblStatus = new Label();
+
+        rtfDoc = new RichTextBox();
+        tmrAnimation = new System.Windows.Forms.Timer(components);
+
+        pnlHeader.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)picHint).BeginInit();
+        SuspendLayout();
+
+        // MainForm
+        BackColor = Color.FromArgb(15, 23, 42);
+        ForeColor = Color.FromArgb(241, 245, 249);
+        ClientSize = new Size(1020, 720);
+        MinimumSize = new Size(1036, 759);
+        Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point);
+        KeyPreview = true;
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Терминал пополнения счёта «Говорун Мобайл»";
+
+        // pnlHeader
+        pnlHeader.BackColor = Color.FromArgb(13, 148, 136);
+        pnlHeader.Dock = DockStyle.Top;
+        pnlHeader.Height = 72;
+        pnlHeader.Controls.Add(lblTitle);
+        pnlHeader.Controls.Add(lblSubtitle);
+
+        lblTitle.AutoSize = false;
+        lblTitle.Location = new Point(24, 10);
+        lblTitle.Size = new Size(972, 30);
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point);
+        lblTitle.ForeColor = Color.White;
+        lblTitle.Text = "ТЕРМИНАЛ ПОПОЛНЕНИЯ СЧЁТА «ГОВОРУН МОБАЙЛ»";
+
+        lblSubtitle.AutoSize = false;
+        lblSubtitle.Location = new Point(24, 42);
+        lblSubtitle.Size = new Size(972, 22);
+        lblSubtitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
+        lblSubtitle.ForeColor = Color.FromArgb(204, 251, 241);
+        lblSubtitle.Text = "Комиссия 0% • Моментальное зачисление • Поддержка: 8-800-555-01-17";
+
+        // Phone input
+        lblPhoneTitle.AutoSize = false;
+        lblPhoneTitle.Location = new Point(24, 88);
+        lblPhoneTitle.Size = new Size(450, 22);
+        lblPhoneTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        lblPhoneTitle.ForeColor = Color.FromArgb(203, 213, 225);
+        lblPhoneTitle.Text = "Номер телефона (+7 9XX XXX-XX-XX):";
+
+        tbPhone.BackColor = Color.FromArgb(30, 41, 59);
+        tbPhone.BorderStyle = BorderStyle.FixedSingle;
+        tbPhone.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+        tbPhone.ForeColor = Color.White;
+        tbPhone.Location = new Point(24, 114);
+        tbPhone.MaxLength = 18;
+        tbPhone.PlaceholderText = "+7 (900) 000-00-00";
+        tbPhone.Size = new Size(450, 32);
+
+        // Amount input
+        lblAmountTitle.AutoSize = false;
+        lblAmountTitle.Location = new Point(24, 160);
+        lblAmountTitle.Size = new Size(290, 22);
+        lblAmountTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        lblAmountTitle.ForeColor = Color.FromArgb(203, 213, 225);
+        lblAmountTitle.Text = "Сумма пополнения (50 – 15 000 ₽):";
+
+        tbAmount.BackColor = Color.FromArgb(30, 41, 59);
+        tbAmount.BorderStyle = BorderStyle.FixedSingle;
+        tbAmount.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+        tbAmount.ForeColor = Color.White;
+        tbAmount.Location = new Point(24, 186);
+        tbAmount.MaxLength = 8;
+        tbAmount.PlaceholderText = "500";
+        tbAmount.Size = new Size(290, 32);
+
+        btnAdd100.BackColor = Color.FromArgb(30, 64, 175);
+        btnAdd100.FlatAppearance.BorderSize = 0;
+        btnAdd100.FlatStyle = FlatStyle.Flat;
+        btnAdd100.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point);
+        btnAdd100.ForeColor = Color.White;
+        btnAdd100.Location = new Point(326, 172);
+        btnAdd100.Size = new Size(148, 62);
+        btnAdd100.Text = "+100 ₽ (+)";
+        btnAdd100.UseVisualStyleBackColor = false;
+
+        // Presets
+        lblPresetsTitle.AutoSize = false;
+        lblPresetsTitle.Location = new Point(24, 246);
+        lblPresetsTitle.Size = new Size(450, 22);
+        lblPresetsTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        lblPresetsTitle.ForeColor = Color.FromArgb(203, 213, 225);
+        lblPresetsTitle.Text = "Быстрый выбор суммы:";
+
+        lbPresets.BackColor = Color.FromArgb(30, 41, 59);
+        lbPresets.BorderStyle = BorderStyle.FixedSingle;
+        lbPresets.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+        lbPresets.ForeColor = Color.FromArgb(94, 234, 212);
+        lbPresets.FormattingEnabled = true;
+        lbPresets.ItemHeight = 25;
+        lbPresets.Location = new Point(24, 272);
+        lbPresets.Size = new Size(450, 118);
+
+        // Action buttons (all height >= 60 px)
+        btnPay.BackColor = Color.FromArgb(16, 185, 129);
+        btnPay.FlatAppearance.BorderSize = 0;
+        btnPay.FlatStyle = FlatStyle.Flat;
+        btnPay.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold, GraphicsUnit.Point);
+        btnPay.ForeColor = Color.White;
+        btnPay.Location = new Point(24, 406);
+        btnPay.Size = new Size(220, 64);
+        btnPay.Text = "Оплатить (Enter)";
+        btnPay.UseVisualStyleBackColor = false;
+
+        btnClear.BackColor = Color.FromArgb(71, 85, 105);
+        btnClear.FlatAppearance.BorderSize = 0;
+        btnClear.FlatStyle = FlatStyle.Flat;
+        btnClear.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold, GraphicsUnit.Point);
+        btnClear.ForeColor = Color.White;
+        btnClear.Location = new Point(254, 406);
+        btnClear.Size = new Size(220, 64);
+        btnClear.Text = "Сброс (Esc)";
+        btnClear.UseVisualStyleBackColor = false;
+
+        btnHelp.BackColor = Color.FromArgb(14, 116, 144);
+        btnHelp.FlatAppearance.BorderSize = 0;
+        btnHelp.FlatStyle = FlatStyle.Flat;
+        btnHelp.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point);
+        btnHelp.ForeColor = Color.White;
+        btnHelp.Location = new Point(24, 482);
+        btnHelp.Size = new Size(220, 64);
+        btnHelp.Text = "Справка (F1)";
+        btnHelp.UseVisualStyleBackColor = false;
+
+        btnTariffs.BackColor = Color.FromArgb(51, 65, 85);
+        btnTariffs.FlatAppearance.BorderSize = 0;
+        btnTariffs.FlatStyle = FlatStyle.Flat;
+        btnTariffs.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point);
+        btnTariffs.ForeColor = Color.White;
+        btnTariffs.Location = new Point(254, 482);
+        btnTariffs.Size = new Size(220, 64);
+        btnTariffs.Text = "Тарифы оператора";
+        btnTariffs.UseVisualStyleBackColor = false;
+
+        // History & Total
+        lblHistoryTitle.AutoSize = false;
+        lblHistoryTitle.Location = new Point(500, 88);
+        lblHistoryTitle.Size = new Size(496, 22);
+        lblHistoryTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
+        lblHistoryTitle.ForeColor = Color.FromArgb(203, 213, 225);
+        lblHistoryTitle.Text = "История операций за сессию:";
+
+        lbHistory.BackColor = Color.FromArgb(30, 41, 59);
+        lbHistory.BorderStyle = BorderStyle.FixedSingle;
+        lbHistory.Font = new Font("Consolas", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
+        lbHistory.ForeColor = Color.FromArgb(226, 232, 240);
+        lbHistory.FormattingEnabled = true;
+        lbHistory.ItemHeight = 18;
+        lbHistory.Location = new Point(500, 114);
+        lbHistory.Size = new Size(496, 276);
+
+        btnDelete.BackColor = Color.FromArgb(190, 18, 60);
+        btnDelete.FlatAppearance.BorderSize = 0;
+        btnDelete.FlatStyle = FlatStyle.Flat;
+        btnDelete.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point);
+        btnDelete.ForeColor = Color.White;
+        btnDelete.Location = new Point(500, 406);
+        btnDelete.Size = new Size(240, 64);
+        btnDelete.Text = "Удалить (Delete)";
+        btnDelete.UseVisualStyleBackColor = false;
+
+        lblTotal.BackColor = Color.FromArgb(30, 41, 59);
+        lblTotal.BorderStyle = BorderStyle.FixedSingle;
+        lblTotal.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+        lblTotal.ForeColor = Color.FromArgb(52, 211, 153);
+        lblTotal.Location = new Point(752, 406);
+        lblTotal.Size = new Size(244, 64);
+        lblTotal.Text = "Итого оплачено:\n0 ₽";
+        lblTotal.TextAlign = ContentAlignment.MiddleCenter;
+
+        // Animation & Status
+        picHint.BackColor = Color.FromArgb(30, 41, 59);
+        picHint.BorderStyle = BorderStyle.FixedSingle;
+        picHint.Location = new Point(500, 482);
+        picHint.Size = new Size(496, 64);
+        picHint.SizeMode = PictureBoxSizeMode.Zoom;
+
+        lblHint.AutoSize = false;
+        lblHint.BackColor = Color.FromArgb(15, 23, 42);
+        lblHint.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point);
+        lblHint.ForeColor = Color.FromArgb(148, 226, 213);
+        lblHint.Location = new Point(24, 560);
+        lblHint.Size = new Size(972, 30);
+        lblHint.Text = "Подсказка: введите номер (9XX...), выберите сумму и нажмите «Оплатить» или Enter.";
+        lblHint.TextAlign = ContentAlignment.MiddleLeft;
+
+        lblStatus.BackColor = Color.FromArgb(30, 41, 59);
+        lblStatus.BorderStyle = BorderStyle.FixedSingle;
+        lblStatus.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+        lblStatus.ForeColor = Color.FromArgb(226, 232, 240);
+        lblStatus.Location = new Point(24, 596);
+        lblStatus.Padding = new Padding(12, 8, 12, 8);
+        lblStatus.Size = new Size(972, 102);
+        lblStatus.Text = "Готов к работе. Введите номер абонента «Говорун Мобайл» и сумму пополнения.";
+        lblStatus.TextAlign = ContentAlignment.MiddleLeft;
+
+        // Help Overlay
+        rtfDoc.BackColor = Color.FromArgb(15, 23, 42);
+        rtfDoc.BorderStyle = BorderStyle.FixedSingle;
+        rtfDoc.Font = new Font("Consolas", 10.5F, FontStyle.Regular, GraphicsUnit.Point);
+        rtfDoc.ForeColor = Color.FromArgb(226, 232, 240);
+        rtfDoc.Location = new Point(24, 84);
+        rtfDoc.ReadOnly = true;
+        rtfDoc.Size = new Size(972, 466);
+        rtfDoc.Visible = false;
+
+        // Timer
+        tmrAnimation.Interval = 120;
+
+        Controls.Add(rtfDoc);
+        Controls.Add(pnlHeader);
+        Controls.Add(lblPhoneTitle);
+        Controls.Add(tbPhone);
+        Controls.Add(lblAmountTitle);
+        Controls.Add(tbAmount);
+        Controls.Add(btnAdd100);
+        Controls.Add(lblPresetsTitle);
+        Controls.Add(lbPresets);
+        Controls.Add(btnPay);
+        Controls.Add(btnClear);
+        Controls.Add(btnHelp);
+        Controls.Add(btnTariffs);
+        Controls.Add(lblHistoryTitle);
+        Controls.Add(lbHistory);
+        Controls.Add(btnDelete);
+        Controls.Add(lblTotal);
+        Controls.Add(picHint);
+        Controls.Add(lblHint);
+        Controls.Add(lblStatus);
+
+        pnlHeader.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)picHint).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+}
