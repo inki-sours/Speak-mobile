@@ -1,0 +1,13 @@
+# Результаты сборки C# / .NET
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+.vs/
+
+# Системные файлы
+Thumbs.db
+.DS_Store

@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="UserInteraction_GovorunMobile" name="UserInteraction_GovorunMobile">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="l1" value="Абонент" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="320" height="620" as="geometry" /></mxCell>
+        <mxCell id="l2" value="Терминал «Говорун Мобайл»" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#1565c0;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="380" y="40" width="340" height="620" as="geometry" /></mxCell>
+        <mxCell id="l3" value="Кассир / Администратор" style="swimlane;startSize=30;fillColor=#e0f2f1;strokeColor=#00796b;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="40" width="320" height="620" as="geometry" /></mxCell>
+        <mxCell id="s1" value="1. Вводит номер телефона и сумму" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="30" y="60" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s2" value="2. Проверяет формат, звук beep.wav" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l2"><mxGeometry x="40" y="60" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s3" value="3. Нажимает F1 / «Тарифы»" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="30" y="170" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s4" value="4. Показывает help/tariffs.txt" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l2"><mxGeometry x="40" y="170" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s5" value="5. Нажимает «Пополнить» (Enter)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="30" y="280" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s6" value="6. Запускает прогресс зачисления" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l2"><mxGeometry x="40" y="280" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s7" value="7. Кассир / Администратор: учёт и отчёт" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l3"><mxGeometry x="30" y="280" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s8" value="8. Останавливает таймер, «Счёт пополнен»" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l2"><mxGeometry x="40" y="400" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="s9" value="9. Получает подтверждение оплаты" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="l1"><mxGeometry x="30" y="400" width="260" height="60" as="geometry" /></mxCell>
+        <mxCell id="i1" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i2" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i3" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i4" value="" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="s6" target="s7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i5" value="" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="s7" target="s8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i6" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="s8" target="s9"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
