@@ -64,13 +64,15 @@ Speak-mobile/
     └── tariffs.txt
 ```
 
-## Инструкция по запуску
+## Инструкция по запуску и тестированию
+### Через Visual Studio
+1. Откройте `GovorunMobileTerminal.sln` в Visual Studio 2022+.
+2. Нажмите **F5** для запуска терминала или откройте **Test → Run All Tests** для запуска 21 юнит-теста.
+*(Папки `media/` и `help/` автоматически копируются в выходной каталог при сборке.)*
+
 ### Через .NET CLI
 ```bash
+dotnet test GovorunMobileTerminal.sln -c Release
 cd src
 dotnet run
 ```
-### Через Visual Studio
-1. Откройте `src/GovorunMobileTerminal.csproj` в Visual Studio 2022+.
-2. Нажмите **F5** для запуска.  
-*(Папки `media/` и `help/` автоматически копируются в выходной каталог при сборке.)*
