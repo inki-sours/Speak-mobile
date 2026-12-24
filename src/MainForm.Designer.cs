@@ -106,20 +106,20 @@ partial class MainForm
         // pnlHeader
         pnlHeader.BackColor = bgSurface;
         pnlHeader.Dock = DockStyle.Top;
-        pnlHeader.Height = 74;
+        pnlHeader.Height = 80;
         pnlHeader.Controls.Add(lblTitle);
         pnlHeader.Controls.Add(lblSubtitle);
 
         lblTitle.AutoSize = false;
-        lblTitle.Location = new Point(24, 8);
-        lblTitle.Size = new Size(972, 32);
+        lblTitle.Location = new Point(24, 10);
+        lblTitle.Size = new Size(972, 34);
         lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
         lblTitle.ForeColor = textPrimary;
         lblTitle.Text = "Говорун Мобайл - пополнение счета";
 
         lblSubtitle.AutoSize = false;
-        lblSubtitle.Location = new Point(24, 44);
-        lblSubtitle.Size = new Size(972, 22);
+        lblSubtitle.Location = new Point(24, 48);
+        lblSubtitle.Size = new Size(972, 24);
         lblSubtitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
         lblSubtitle.ForeColor = textSecondary;
         lblSubtitle.Text = "Комиссия 0% | Зачисление без задержек | Поддержка: 8-800-555-01-17";
