@@ -130,7 +130,7 @@ public partial class MainForm : Form
         decimal updated = Math.Min(TopUpController.MaxAmount, current + delta);
         tbAmount.Text = updated.ToString("0", CultureInfo.InvariantCulture);
         _audio.PlayBeep();
-        SetStatus($"Сумма увеличена на {delta:N0} ₽ → {updated:N0} ₽.", isError: false);
+        SetStatus($"Сумма увеличена на {delta:N0} руб. -> {updated:N0} руб.", isError: false);
     }
 
     private void StartPaymentFlow()
@@ -187,7 +187,7 @@ public partial class MainForm : Form
         _audio.PlaySuccess();
         RefreshSummary();
         SetStatus(
-            $"Счёт пополнен! Чек: {tx.PhoneNumber}, зачислено {tx.Amount:N0} ₽ (комиссия {tx.Commission:N0} ₽), тариф «{tx.TariffName}».",
+            $"Счет пополнен! Чек: {tx.PhoneNumber}, зачислено {tx.Amount:N0} руб. (комиссия {tx.Commission:N0} руб.), тариф \"{tx.TariffName}\".",
             isError: false);
         _animation.StartIdleHint();
     }
@@ -226,7 +226,7 @@ public partial class MainForm : Form
         tbAmount.Clear();
         lbPresets.ClearSelected();
         _audio.PlayBeep();
-        SetStatus("Поля ввода очищены. Введите номер абонента «Говорун Мобайл».", isError: false);
+        SetStatus("Поля ввода очищены. Введите номер абонента \"Говорун Мобайл\".", isError: false);
         tbPhone.Focus();
     }
 
@@ -258,7 +258,7 @@ public partial class MainForm : Form
             lbHistory.SelectedIndex = lbHistory.Items.Count - 1;
         }
 
-        lblTotal.Text = $"Итого оплачено:\n{_controller.GetTotalPaid():N0} ₽";
+        lblTotal.Text = $"Итого оплачено:\n{_controller.GetTotalPaid():N0} руб.";
     }
 
     private void SetControlsEnabled(bool enabled)
@@ -276,8 +276,8 @@ public partial class MainForm : Form
     {
         lblStatus.Text = message;
         lblStatus.ForeColor = isError
-            ? Color.FromArgb(252, 165, 165)
-            : Color.FromArgb(167, 243, 208);
+            ? Color.FromArgb(185, 28, 28)
+            : Color.FromArgb(24, 26, 31);
     }
 
     private static decimal ParseAmount(string? raw, out bool isValid)

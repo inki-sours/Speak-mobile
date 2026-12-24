@@ -74,7 +74,7 @@ public sealed class AnimationManager : IDisposable
         _tickCount = 0;
         _onProgressCompleted = null;
         _hintLabel.Visible = true;
-        _hintLabel.ForeColor = Color.FromArgb(148, 226, 213);
+        _hintLabel.ForeColor = Color.FromArgb(75, 85, 99);
 
         if (_frames.Count > 0)
         {
@@ -91,7 +91,7 @@ public sealed class AnimationManager : IDisposable
         _frameIndex = 0;
         _onProgressCompleted = onCompleted;
         _hintLabel.Visible = true;
-        _hintLabel.ForeColor = Color.FromArgb(250, 204, 21);
+        _hintLabel.ForeColor = Color.FromArgb(31, 41, 55);
 
         if (_frames.Count > 0)
         {
@@ -107,7 +107,7 @@ public sealed class AnimationManager : IDisposable
         _mode = AnimationMode.None;
         _onProgressCompleted = null;
         _hintLabel.Visible = true;
-        _hintLabel.ForeColor = Color.FromArgb(148, 226, 213);
+        _hintLabel.ForeColor = Color.FromArgb(75, 85, 99);
 
         if (_frames.Count > 0)
         {
@@ -123,9 +123,9 @@ public sealed class AnimationManager : IDisposable
         {
             if (_tickCount % 5 == 0)
             {
-                _hintLabel.ForeColor = _hintLabel.ForeColor == Color.FromArgb(148, 226, 213)
-                    ? Color.FromArgb(45, 212, 191)
-                    : Color.FromArgb(148, 226, 213);
+                _hintLabel.ForeColor = _hintLabel.ForeColor == Color.FromArgb(75, 85, 99)
+                    ? Color.FromArgb(17, 24, 39)
+                    : Color.FromArgb(75, 85, 99);
             }
 
             return;
