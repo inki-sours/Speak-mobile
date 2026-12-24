@@ -15,7 +15,7 @@ public sealed class PhoneAccount
         Balance = initialBalance;
     }
 
-    public void Credit(decimal amount)
+    public void Deposit(decimal amount)
     {
         if (amount <= 0)
         {

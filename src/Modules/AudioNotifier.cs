@@ -17,7 +17,7 @@ public sealed class AudioNotifier : IDisposable
 
     public void PlayWelcome() => Play(WelcomePath);
 
-    public void PlaySuccess() => Play(SuccessPath);
+    public void PlayTopUpSuccess() => Play(SuccessPath);
 
     public void Play(string relativePath)
     {

@@ -3,6 +3,7 @@ namespace GovorunMobileTerminal.Modules;
 public sealed class AnimationManager : IDisposable
 {
     public const int TickIntervalMs = 120;
+    public const int IdleHintMaxTicks = 25;
     public const string ProgressFramesDirectory = "media/progress_frames";
 
     private enum AnimationMode
@@ -121,6 +122,12 @@ public sealed class AnimationManager : IDisposable
 
         if (_mode == AnimationMode.IdleHint)
         {
+            if (_tickCount >= IdleHintMaxTicks)
+            {
+                Stop();
+                return;
+            }
+
             if (_tickCount % 5 == 0)
             {
                 _hintLabel.ForeColor = _hintLabel.ForeColor == Color.FromArgb(75, 85, 99)

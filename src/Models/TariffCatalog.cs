@@ -5,13 +5,15 @@ public static class TariffCatalog
     private static readonly IReadOnlyList<TariffPlan> Plans =
     [
         new TariffPlan(
+            "START",
             "Говорун Старт",
             350m,
             "15 ГБ",
             300,
             50,
-            "Идеален для звонков и базового общения"),
+            "Подходит для звонков и базового общения"),
         new TariffPlan(
+            "UNLIM",
             "Говорун Безлимит",
             690m,
             "Безлимит 4G/5G",
@@ -19,6 +21,7 @@ public static class TariffCatalog
             200,
             "Безлимитный доступ к видео и соцсетям"),
         new TariffPlan(
+            "FAMILY",
             "Говорун Семейный",
             950m,
             "60 ГБ (до 4 номеров)",
@@ -26,6 +29,7 @@ public static class TariffCatalog
             300,
             "Общий пакет ГБ и минут для всей семьи"),
         new TariffPlan(
+            "BUSINESS",
             "Говорун Бизнес",
             1490m,
             "100 ГБ + приоритет",
@@ -34,7 +38,20 @@ public static class TariffCatalog
             "Выделенная линия поддержки 24/7 и детализация")
     ];
 
-    public static IReadOnlyList<TariffPlan> GetAll() => Plans;
+    public static IReadOnlyList<TariffPlan> GetPlans() => Plans;
+
+    public static TariffPlan? FindByCode(string code)
+    {
+        foreach (TariffPlan plan in Plans)
+        {
+            if (string.Equals(plan.Code, code, StringComparison.OrdinalIgnoreCase))
+            {
+                return plan;
+            }
+        }
+
+        return null;
+    }
 
     public static TariffPlan GetByPhone(string normalizedPhone)
     {

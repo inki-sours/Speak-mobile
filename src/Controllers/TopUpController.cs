@@ -8,7 +8,7 @@ public sealed class TopUpController
     public const decimal MaxAmount = 15000m;
     public const decimal CommissionRate = 0m;
 
-    private readonly List<TopUpTransaction> _history = [];
+    private readonly List<TopUpTransaction> _transactions = [];
     private readonly Dictionary<string, PhoneAccount> _accounts = new(StringComparer.Ordinal);
 
     public IReadOnlyList<decimal> PresetAmounts { get; } = [100m, 300m, 500m, 1000m];
@@ -43,10 +43,10 @@ public sealed class TopUpController
         }
 
         decimal commission = decimal.Round(amount * CommissionRate, 2);
-        account.Credit(amount);
+        account.Deposit(amount);
 
         transaction = new TopUpTransaction(normalizedPhone, amount, commission, account.Tariff.Name);
-        _history.Add(transaction);
+        _transactions.Add(transaction);
 
         errorMessage = string.Empty;
         return true;
@@ -54,21 +54,21 @@ public sealed class TopUpController
 
     public bool RemoveTransaction(int index)
     {
-        if (index < 0 || index >= _history.Count)
+        if (index < 0 || index >= _transactions.Count)
         {
             return false;
         }
 
-        _history.RemoveAt(index);
+        _transactions.RemoveAt(index);
         return true;
     }
 
-    public IReadOnlyList<TopUpTransaction> GetHistory() => _history.AsReadOnly();
+    public IReadOnlyList<TopUpTransaction> GetHistory() => _transactions.AsReadOnly();
 
     public decimal GetTotalPaid()
     {
         decimal total = 0m;
-        foreach (TopUpTransaction item in _history)
+        foreach (TopUpTransaction item in _transactions)
         {
             total += item.TotalPaid;
         }

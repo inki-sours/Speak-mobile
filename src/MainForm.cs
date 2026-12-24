@@ -21,7 +21,7 @@ public partial class MainForm : Form
 
         PopulatePresets();
         BindEvents();
-        RefreshSummary();
+        UpdateHistoryView();
     }
 
     private void PopulatePresets()
@@ -39,15 +39,29 @@ public partial class MainForm : Form
         FormClosed += MainForm_FormClosed;
         KeyDown += MainForm_KeyDown;
 
-        btnPay.Click += (_, _) => StartPaymentFlow();
-        btnAdd100.Click += (_, _) => AddAmount(100m);
-        btnClear.Click += (_, _) => ResetInput();
-        btnDelete.Click += (_, _) => RemoveSelectedTransaction();
-        btnHelp.Click += (_, _) => ToggleHelpDocument(InstructionViewer.InstructionPath);
-        btnTariffs.Click += (_, _) => ToggleHelpDocument(InstructionViewer.TariffsPath);
+        btnPay.Click += btnPay_Click;
+        btnAdd100.Click += btnAdd100_Click;
+        btnClear.Click += btnClear_Click;
+        btnDelete.Click += btnDelete_Click;
+        btnHelp.Click += btnHelp_Click;
+        btnTariffs.Click += btnTariffs_Click;
 
         lbPresets.SelectedIndexChanged += LbPresets_SelectedIndexChanged;
     }
+
+    private void btnPay_Click(object? sender, EventArgs e) => StartPaymentFlow();
+
+    private void btnAdd100_Click(object? sender, EventArgs e) => AddAmount(100m);
+
+    private void btnClear_Click(object? sender, EventArgs e) => ResetInput();
+
+    private void btnDelete_Click(object? sender, EventArgs e) => RemoveSelectedTransaction();
+
+    private void btnHelp_Click(object? sender, EventArgs e)
+        => ToggleHelpDocument(InstructionViewer.InstructionPath);
+
+    private void btnTariffs_Click(object? sender, EventArgs e)
+        => ToggleHelpDocument(InstructionViewer.TariffsPath);
 
     private void MainForm_Load(object? sender, EventArgs e)
     {
@@ -184,8 +198,8 @@ public partial class MainForm : Form
             return;
         }
 
-        _audio.PlaySuccess();
-        RefreshSummary();
+        _audio.PlayTopUpSuccess();
+        UpdateHistoryView();
         SetStatus(
             $"Счет пополнен! Чек: {tx.PhoneNumber}, зачислено {tx.Amount:N0} руб. (комиссия {tx.Commission:N0} руб.), тариф \"{tx.TariffName}\".",
             isError: false);
@@ -210,7 +224,7 @@ public partial class MainForm : Form
         if (_controller.RemoveTransaction(index))
         {
             _audio.PlayBeep();
-            RefreshSummary();
+            UpdateHistoryView();
             SetStatus("Выбранная операция удалена из истории.", isError: false);
         }
     }
@@ -245,7 +259,7 @@ public partial class MainForm : Form
         }
     }
 
-    private void RefreshSummary()
+    private void UpdateHistoryView()
     {
         lbHistory.Items.Clear();
         foreach (TopUpTransaction item in _controller.GetHistory())
@@ -267,6 +281,7 @@ public partial class MainForm : Form
         tbAmount.Enabled = enabled;
         lbPresets.Enabled = enabled;
         btnPay.Enabled = enabled;
+        btnPay.BackColor = enabled ? Color.FromArgb(31, 41, 55) : Color.FromArgb(229, 231, 235);
         btnAdd100.Enabled = enabled;
         btnClear.Enabled = enabled;
         btnDelete.Enabled = enabled;

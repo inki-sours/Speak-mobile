@@ -106,20 +106,20 @@ partial class MainForm
         // pnlHeader
         pnlHeader.BackColor = bgSurface;
         pnlHeader.Dock = DockStyle.Top;
-        pnlHeader.Height = 68;
+        pnlHeader.Height = 74;
         pnlHeader.Controls.Add(lblTitle);
         pnlHeader.Controls.Add(lblSubtitle);
 
         lblTitle.AutoSize = false;
-        lblTitle.Location = new Point(24, 12);
-        lblTitle.Size = new Size(972, 26);
+        lblTitle.Location = new Point(24, 8);
+        lblTitle.Size = new Size(972, 32);
         lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
         lblTitle.ForeColor = textPrimary;
         lblTitle.Text = "Говорун Мобайл - пополнение счета";
 
         lblSubtitle.AutoSize = false;
-        lblSubtitle.Location = new Point(24, 40);
-        lblSubtitle.Size = new Size(972, 20);
+        lblSubtitle.Location = new Point(24, 44);
+        lblSubtitle.Size = new Size(972, 22);
         lblSubtitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
         lblSubtitle.ForeColor = textSecondary;
         lblSubtitle.Text = "Комиссия 0% | Зачисление без задержек | Поддержка: 8-800-555-01-17";
@@ -147,7 +147,7 @@ partial class MainForm
         lblAmountTitle.Size = new Size(290, 22);
         lblAmountTitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point);
         lblAmountTitle.ForeColor = textSecondary;
-        lblAmountTitle.Text = "Сумма пополнения (50 - 15 000 руб.)";
+        lblAmountTitle.Text = "Сумма, руб. (от 50 до 15 000)";
 
         tbAmount.BackColor = bgSurface;
         tbAmount.BorderStyle = BorderStyle.FixedSingle;
@@ -248,6 +248,7 @@ partial class MainForm
         lbHistory.Font = new Font("Consolas", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
         lbHistory.ForeColor = textPrimary;
         lbHistory.FormattingEnabled = true;
+        lbHistory.HorizontalScrollbar = true;
         lbHistory.ItemHeight = 18;
         lbHistory.Location = new Point(500, 112);
         lbHistory.Size = new Size(496, 278);

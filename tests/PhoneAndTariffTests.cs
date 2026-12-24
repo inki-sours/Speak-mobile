@@ -34,10 +34,10 @@ public class PhoneAndTariffTests
     [Fact]
     public void Credit_PositiveAmount_IncreasesBalance()
     {
-        TariffPlan tariff = TariffCatalog.GetAll()[0];
+        TariffPlan tariff = TariffCatalog.GetPlans()[0];
         var account = new PhoneAccount("+7 (916) 111-22-33", tariff, 100m);
 
-        account.Credit(250m);
+        account.Deposit(250m);
 
         Assert.Equal(350m, account.Balance);
     }
@@ -47,19 +47,30 @@ public class PhoneAndTariffTests
     [InlineData(-50)]
     public void Credit_NonPositiveAmount_Throws(decimal amount)
     {
-        TariffPlan tariff = TariffCatalog.GetAll()[0];
+        TariffPlan tariff = TariffCatalog.GetPlans()[0];
         var account = new PhoneAccount("+7 (916) 111-22-33", tariff);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => account.Credit(amount));
+        Assert.Throws<ArgumentOutOfRangeException>(() => account.Deposit(amount));
     }
 
     [Fact]
-    public void TariffCatalog_GetAllAndGetByPhone_ReturnExpectedPlans()
+    public void TariffCatalog_GetPlansFindByCodeAndGetByPhone_ReturnExpectedPlans()
     {
-        IReadOnlyList<TariffPlan> all = TariffCatalog.GetAll();
+        IReadOnlyList<TariffPlan> all = TariffCatalog.GetPlans();
         TariffPlan byPhone = TariffCatalog.GetByPhone("+7 (916) 123-45-67");
 
         Assert.Equal(4, all.Count);
         Assert.Contains(byPhone, all);
+        Assert.Equal("Говорун Безлимит", TariffCatalog.FindByCode("unlim")?.Name);
+        Assert.Null(TariffCatalog.FindByCode("UNKNOWN"));
+    }
+
+    [Fact]
+    public void TopUpTransaction_Id_IsIncremented()
+    {
+        var first = new TopUpTransaction("+7 (916) 123-45-67", 100m, 0m, "Говорун Старт");
+        var second = new TopUpTransaction("+7 (916) 123-45-67", 200m, 0m, "Говорун Старт");
+
+        Assert.True(second.Id > first.Id);
     }
 }

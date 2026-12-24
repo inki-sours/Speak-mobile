@@ -61,6 +61,25 @@ public class ModulesTests
     }
 
     [Fact]
+    public void AnimationManager_IdleHint_StopsTimerAfterLimit()
+    {
+        using var timer = new System.Windows.Forms.Timer();
+        using var label = new Label();
+        using var pic = new PictureBox();
+        using var manager = new AnimationManager(timer, label, pic);
+
+        manager.StartIdleHint();
+        Assert.True(timer.Enabled);
+
+        for (int i = 0; i < AnimationManager.IdleHintMaxTicks + 1; i++)
+        {
+            manager.OnTick(timer, EventArgs.Empty);
+        }
+
+        Assert.False(timer.Enabled);
+    }
+
+    [Fact]
     public void AudioNotifier_RelativeAssetsExist_AndPlayDoesNotThrow()
     {
         using var audio = new AudioNotifier();

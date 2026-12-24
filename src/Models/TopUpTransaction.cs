@@ -2,7 +2,9 @@ namespace GovorunMobileTerminal.Models;
 
 public sealed class TopUpTransaction
 {
-    public Guid Id { get; }
+    private static int _lastId;
+
+    public int Id { get; }
     public string PhoneNumber { get; }
     public decimal Amount { get; }
     public decimal Commission { get; }
@@ -17,7 +19,7 @@ public sealed class TopUpTransaction
         string tariffName,
         DateTime? timestamp = null)
     {
-        Id = Guid.NewGuid();
+        Id = Interlocked.Increment(ref _lastId);
         PhoneNumber = phoneNumber;
         Amount = amount;
         Commission = commission;
@@ -26,5 +28,5 @@ public sealed class TopUpTransaction
     }
 
     public override string ToString()
-        => $"[{Timestamp:HH:mm:ss}] {PhoneNumber} | +{Amount:N0} ₽ (комиссия {Commission:N0} ₽) | {TariffName}";
+        => $"{Timestamp:HH:mm:ss}  {PhoneNumber}  +{Amount:N0} ₽  {TariffName}";
 }
